@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis FinCrime Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-1 { background-image: linear-gradient(90deg, #10b981, #3b82f6); }
+        .gradient-2 { background-image: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .gradient-3 { background-image: linear-gradient(90deg, #ef4444, #f87171); }
+        .gradient-4 { background-image: linear-gradient(90deg, #eab308, #facc15); }
+        .gradient-5 { background-image: linear-gradient(90deg, #8b5cf6, #ec4899); }
+
+
+        /* Custom SVG icons for a cleaner look */
+        .icon { width: 20px; height: 20px; fill: currentColor; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-300 min-h-screen">
+
+    <div class="flex flex-col lg:flex-row h-screen">
+        <!-- Sidebar - a true-to-life app must have this -->
+        <aside class="bg-slate-900 w-full lg:w-64 p-4 lg:p-6 flex lg:flex-col justify-between items-center lg:items-start rounded-r-2xl lg:rounded-r-none">
+            <div class="flex flex-col items-center lg:items-start w-full">
+                <div class="text-3xl font-bold text-slate-100 mb-6 flex items-center justify-center lg:justify-start">
+                    <svg class="w-8 h-8 mr-2 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 6.5V17.5L12 22L22 17.5V6.5L12 2ZM12 4.47L18.42 7.74L12 11.23L5.58 7.74L12 4.47ZM4 8.65L11 12.44V20.28L4 16.51V8.65ZM13 12.44L20 8.65V16.51L13 20.28V12.44Z"/>
+                    </svg>
+                    <span class="hidden lg:block text-slate-200">Aegis</span>
+                </div>
+                <nav class="w-full">
+                    <ul class="flex lg:flex-col justify-around lg:space-y-2 text-sm lg:text-base">
+                        <li>
+                            <a href="#" data-page="dashboard" class="nav-link flex items-center p-3 text-indigo-400 bg-slate-800 rounded-lg transition-colors hover:bg-slate-800">
+                                <svg class="icon mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+                                <span class="hidden lg:block">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="alerts" class="nav-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-800">
+                                <svg class="icon mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 18h4v-2h-4v2Zm-4 0h3v-2H6v2ZM15 18h3v-2h-3v2ZM12 2L4 6v8c0 4.42 3.58 8 8 8s8-3.58 8-8V6L12 2Zm6 12c0 3.31-2.69 6-6 6s-6-2.69-6-6V8.16l6-3.21 6 3.21V14Z"/></svg>
+                                <span class="hidden lg:block">Alerts</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="duediligence" class="nav-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-800">
+                                <svg class="icon mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a5.5 5.5 0 0 1 3.75 9.69A5.5 5.5 0 0 1 12 18.5a5.5 5.5 0 0 1-3.75-9.69A5.5 5.5 0 0 1 12 2.5ZM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM19.25 15a.75.75 0 0 0-1.5 0c0 2.2-2.31 4-5.75 4s-5.75-1.8-5.75-4a.75.75 0 0 0-1.5 0c0 2.91 3.24 5 7.25 5s7.25-2.09 7.25-5ZM12 22a.75.75 0 0 0 0-1.5c-4.97 0-9-2.24-9-5.5a.75.75 0 0 0-1.5 0c0 3.83 4.8 6.5 10.5 6.5s10.5-2.67 10.5-6.5a.75.75 0 0 0-1.5 0c0 3.26-4.03 5.5-9 5.5Z"/></svg>
+                                <span class="hidden lg:block">Due Diligence</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="casemanagement" class="nav-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-800">
+                                <svg class="icon mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.89 12.75a.75.75 0 0 0 0-1.5h-13a.75.75 0 0 0 0 1.5h13ZM18.89 8.25a.75.75 0 0 0 0-1.5h-13a.75.75 0 0 0 0 1.5h13ZM12 17.25a.75.75 0 0 0 0-1.5H5.89a.75.75 0 0 0 0 1.5H12Z"/></svg>
+                                <span class="hidden lg:block">Case Management</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" data-page="agents" class="nav-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-800">
+                                <svg class="icon mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.5 8C8.67 8 8 8.67 8 9.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5S15.33 8 14.5 8zM12 18.5c-2.33 0-4.32-1.39-5.31-3.39l.63-.32C8.38 16.03 10.08 17 12 17s3.62-.97 4.68-2.16l.63.32c-.98 2-2.98 3.39-5.31 3.39z"/></svg>
+                                <span class="hidden lg:block">Agents</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="hidden lg:block w-full">
+                <div class="border-t border-slate-700 my-4"></div>
+                <div class="flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-800">
+                    <div class="h-8 w-8 bg-indigo-400 rounded-full flex items-center justify-center text-sm font-bold text-slate-900">JC</div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">Jane Cipher</p>
+                        <p class="text-xs text-slate-500">L2 Senior Analyst</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content-area" class="flex-1 overflow-auto p-4 lg:p-8"></main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mainContentArea = document.getElementById('main-content-area');
+
+            const agentDetails = {
+                transaction: {
+                    header: 'Transaction Agent Details',
+                    content: '<p class="mb-4">The **Transaction Agent** continuously monitors all transaction streams for suspicious patterns. It specializes in identifying **structuring**, **layering**, and **smurfing** activities that are often missed by simple rule-based systems.</p><p class="text-sm font-semibold text-slate-300">Today\'s Key Activities:</p><ul class="list-disc list-inside space-y-2 text-sm text-slate-400 mt-2"><li>Flagged 3 high-risk structuring patterns for manual review.</li><li>Identified 7 customers with unusual cross-border transaction volumes.</li><li>Automated review of 1,200+ daily transactions.</li></ul>'
+                },
+                kyc: {
+                    header: 'KYC Agent Details',
+                    content: '<p class="mb-4">The **KYC Agent** performs continuous, real-time Know Your Customer (KYC) checks. It monitors for changes in customer data, beneficial ownership, and flags any discrepancies that require enhanced due diligence.</p><p class="text-sm font-semibold text-slate-300">Today\'s Key Activities:</p><ul class="list-disc list-inside space-y-2 text-sm text-slate-400 mt-2"><li>Initiated 5 sanctions scans based on newly submitted customer data.</li><li>Completed 15 enhanced due diligence reviews for high-risk accounts.</li><li>Cross-referenced 2,000+ customer profiles with public records.</li></ul>'
+                },
+                risk: {
+                    header: 'Risk Agent Details',
+                    content: '<p class="mb-4">The **Risk Agent** calculates and updates dynamic risk scores for every customer. It integrates data from transaction patterns, sanctions lists, and adverse media hits to provide a holistic view of a customer\'s risk profile.</p><p class="text-sm font-semibold text-slate-300">Today\'s Key Activities:</p><ul class="list-disc list-inside space-y-2 text-sm text-slate-400 mt-2"><li>Updated risk scores for 500+ active customers.</li><li>Identified and escalated 2 new accounts that hit the high-risk threshold.</li><li>Integrated new adverse media data from 3 external sources.</li></ul>'
+                },
+                triage: {
+                    header: 'Triage Agent Details',
+                    content: '<p class="mb-4">The **Triage Agent** acts as the first line of defense, automatically dismissing low-confidence alerts and prioritizing high-risk alerts for immediate human review. This frees up analysts to focus on the most critical cases.</p><p class="text-sm font-semibold text-slate-300">Today\'s Key Activities:</p><ul class="list-disc list-inside space-y-2 text-sm text-slate-400 mt-2"><li>Automatically dismissed 121 low-confidence alerts.</li><li>Prioritized 5 high-risk alerts to the top of the queue.</li><li>Learned from 3 analyst decisions to improve future triage accuracy.</li></ul>'
+                }
+            };
+            
+            const selectAgent = (agentName) => {
+                const header = document.getElementById('agent-details-header');
+                const content = document.getElementById('agent-details-content');
+                const links = document.querySelectorAll('.agent-link');
+                
+                links.forEach(link => {
+                    link.classList.remove('bg-slate-800', 'text-slate-300');
+                    link.classList.add('text-slate-400');
+                });
+
+                const selectedLink = document.querySelector(`[data-agent="${agentName}"]`);
+                if (selectedLink) {
+                    selectedLink.classList.remove('text-slate-400');
+                    selectedLink.classList.add('bg-slate-800', 'text-slate-300');
+                }
+                
+                if (agentDetails[agentName]) {
+                    header.innerHTML = agentDetails[agentName].header;
+                    content.innerHTML = agentDetails[agentName].content;
+                }
+            };
+
+            const pages = {
+                dashboard: `
+                    <!-- Dashboard Introduction -->
+                    <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center pb-6 border-b border-slate-800 mb-6">
+                        <div class="mb-4 lg:mb-0">
+                            <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-100">
+                                <span class="text-gradient gradient-1">Mission</span> Control
+                            </h1>
+                            <p class="text-slate-400 mt-1">At-a-glance FinCrime risk posture, supercharged by AI.</p>
+                        </div>
+                    </header>
+                    
+                    <!-- KPI Cards that show a real-time view -->
+                    <h2 class="text-xl font-semibold text-slate-100 mb-4">Key Performance Indicators</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <p class="text-slate-400 text-sm font-medium">Active Agents</p>
+                            <div class="flex items-center mt-2">
+                                <span class="text-4xl font-bold text-green-400">4</span>
+                                <div class="ml-4 text-xs">
+                                    <p class="text-slate-300 font-bold">Agents operational</p>
+                                    <p class="text-slate-500">4 agent types</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <p class="text-slate-400 text-sm font-medium">Automated Triage (%)</p>
+                            <div class="flex items-center mt-2">
+                                <span class="text-4xl font-bold text-blue-400">78%</span>
+                                <div class="ml-4 text-xs">
+                                    <p class="text-green-400">+5% from last month</p>
+                                    <p class="text-slate-500">Cases handled by AI</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <p class="text-slate-400 text-sm font-medium">Case Resolution Time</p>
+                            <div class="flex items-center mt-2">
+                                <span class="text-4xl font-bold text-slate-100">1.2</span>
+                                <div class="ml-4 text-xs">
+                                    <p class="text-slate-300 font-bold">Days</p>
+                                    <p class="text-green-400">-0.8 days</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <p class="text-slate-400 text-sm font-medium">High-Risk Accounts</p>
+                            <div class="flex items-center mt-2">
+                                <span class="text-4xl font-bold text-red-400">7</span>
+                                <div class="ml-4 text-xs">
+                                    <p class="text-red-400">-3 since last week</p>
+                                    <p class="text-slate-500">Under Active Agent Review</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Visualizations -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Agent Activity Feed -->
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Agent Activity Feed</h3>
+                            <ul class="space-y-4 text-sm">
+                                <li class="flex items-start">
+                                    <span class="text-xs text-slate-500 mr-3">15:32</span>
+                                    <div class="p-3 bg-slate-800 rounded-xl">
+                                        <span class="font-semibold text-indigo-400">Transaction Agent</span> flagged unusual transaction volume for Customer X.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-xs text-slate-500 mr-3">15:28</span>
+                                    <div class="p-3 bg-slate-800 rounded-xl">
+                                        <span class="font-semibold text-indigo-400">KYC Agent</span> initiated a sanctions scan for Customer Y based on new beneficial owner data.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-xs text-slate-500 mr-3">15:21</span>
+                                    <div class="p-3 bg-slate-800 rounded-xl">
+                                        <span class="font-semibold text-indigo-400">Risk Agent</span> updated risk score for Customer Z to High due to a new adverse media hit.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-xs text-slate-500 mr-3">15:15</span>
+                                    <div class="p-3 bg-slate-800 rounded-xl">
+                                        <span class="font-semibold text-indigo-400">Triage Agent</span> automatically dismissed 12 low-priority alerts.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Top Active Agents -->
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Top Performing Agents</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-center p-3 rounded-xl bg-slate-800">
+                                    <span class="h-8 w-8 bg-blue-500 rounded-full flex items-center justify-center text-sm font-bold text-slate-100 mr-3">TR</span>
+                                    <div>
+                                        <p class="text-sm font-medium">Transaction Agent</p>
+                                        <p class="text-xs text-slate-500">Identified 3 high-risk structuring patterns today.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-center p-3 rounded-xl bg-slate-800">
+                                    <span class="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center text-sm font-bold text-slate-100 mr-3">KYC</span>
+                                    <div>
+                                        <p class="text-sm font-medium">KYC Agent</p>
+                                        <p class="text-xs text-slate-500">Completed 15 enhanced due diligence reviews.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-center p-3 rounded-xl bg-slate-800">
+                                    <span class="h-8 w-8 bg-orange-500 rounded-full flex items-center justify-center text-sm font-bold text-slate-100 mr-3">SAR</span>
+                                    <div>
+                                        <p class="text-sm font-medium">SAR Copilot</p>
+                                        <p class="text-xs text-slate-500">Drafted 2 SAR narratives, 1 submitted to FinCEN.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-center p-3 rounded-xl bg-slate-800">
+                                    <span class="h-8 w-8 bg-indigo-500 rounded-full flex items-center justify-center text-xs font-bold text-slate-100 mr-3">TR</span>
+                                    <div>
+                                        <p class="text-sm font-medium">Triage Agent</p>
+                                        <p class="text-xs text-slate-500">Dismissed 121 alerts with >95% confidence score.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                alerts: `
+                    <!-- Alerts Page - Agentic Triage -->
+                    <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center pb-6 border-b border-slate-800 mb-6">
+                        <div class="mb-4 lg:mb-0">
+                            <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-100">
+                                <span class="text-gradient gradient-2">Alerts</span> Triage
+                            </h1>
+                            <p class="text-slate-400 mt-1">Rapid, intelligent filtering and prioritization by AI.</p>
+                        </div>
+                    </header>
+                    <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                        <h3 class="text-lg font-semibold text-slate-100 mb-4">Unified Alert Queue</h3>
+                        <div class="flex flex-col md:flex-row md:justify-between mb-4 space-y-4 md:space-y-0">
+                            <div class="flex space-x-2">
+                                <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg text-sm transition-colors">Bulk Dismiss</button>
+                                <button class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 px-4 rounded-lg text-sm transition-colors">Smart Filters</button>
+                            </div>
+                            <input type="text" placeholder="Search alerts..." class="bg-slate-800 text-slate-300 rounded-lg px-4 py-2 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left whitespace-nowrap">
+                                <thead>
+                                    <tr class="text-slate-400 text-sm">
+                                        <th class="py-2 px-4">Alert ID</th>
+                                        <th class="py-2 px-4">AI Score</th>
+                                        <th class="py-2 px-4">Alert Summary</th>
+                                        <th class="py-2 px-4">Type</th>
+                                        <th class="py-2 px-4">Customer</th>
+                                        <th class="py-2 px-4">Status</th>
+                                        <th class="py-2 px-4">Recommended Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition-colors">
+                                        <td class="py-3 px-4 font-medium text-slate-200">#9142</td>
+                                        <td class="py-3 px-4"><span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">95</span></td>
+                                        <td class="py-3 px-4 text-sm text-slate-300">Customer made 3 cash deposits under $10k in 2 hours. Strong structuring indicator.</td>
+                                        <td class="py-3 px-4">Structuring</td>
+                                        <td class="py-3 px-4">Jane Smith</td>
+                                        <td class="py-3 px-4"><span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded-full">New</span></td>
+                                        <td class="py-3 px-4 text-sm"><span class="text-red-400 font-semibold">Escalate Immediately</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition-colors">
+                                        <td class="py-3 px-4 font-medium text-slate-200">#8871</td>
+                                        <td class="py-3 px-4"><span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">68</span></td>
+                                        <td class="py-3 px-4 text-sm text-slate-300">Unusual transaction to a known high-risk jurisdiction.</td>
+                                        <td class="py-3 px-4">Sanctions</td>
+                                        <td class="py-3 px-4">Global Exporter LLC</td>
+                                        <td class="py-3 px-4"><span class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">In Progress</span></td>
+                                        <td class="py-3 px-4 text-sm">Review with Copilot</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition-colors">
+                                        <td class="py-3 px-4 font-medium text-slate-200">#8870</td>
+                                        <td class="py-3 px-4"><span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">21</span></td>
+                                        <td class="py-3 px-4 text-sm text-slate-300">Automated model found a low-confidence false positive.</td>
+                                        <td class="py-3 px-4">Layering</td>
+                                        <td class="py-3 px-4">Michael Johnson</td>
+                                        <td class="py-3 px-4"><span class="bg-slate-500 text-white text-xs font-bold px-2 py-1 rounded-full">Dismissed</span></td>
+                                        <td class="py-3 px-4 text-sm"><span class="text-green-400 font-semibold">No Further Action</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition-colors">
+                                        <td class="py-3 px-4 font-medium text-slate-200">#8744</td>
+                                        <td class="py-3 px-4"><span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">89</span></td>
+                                        <td class="py-3 px-4 text-sm text-slate-300">Customer received multiple high-value wire transfers from a shell corporation.</td>
+                                        <td class="py-3 px-4">Trade-Based ML</td>
+                                        <td class="py-3 px-4">Vertex Logistics</td>
+                                        <td class="py-3 px-4"><span class="bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded-full">New</span></td>
+                                        <td class="py-3 px-4 text-sm"><span class="text-red-400 font-semibold">Escalate Immediately</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition-colors">
+                                        <td class="py-3 px-4 font-medium text-slate-200">#8619</td>
+                                        <td class="py-3 px-4"><span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">55</span></td>
+                                        <td class="py-3 px-4 text-sm text-slate-300">Suspicious account activity from a customer flagged for adverse media.</td>
+                                        <td class="py-3 px-4">PEPs</td>
+                                        <td class="py-3 px-4">Frank Miller</td>
+                                        <td class="py-3 px-4"><span class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">In Progress</span></td>
+                                        <td class="py-3 px-4 text-sm">Review with Copilot</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition-colors">
+                                        <td class="py-3 px-4 font-medium text-slate-200">#8503</td>
+                                        <td class="py-3 px-4"><span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">31</span></td>
+                                        <td class="py-3 px-4 text-sm text-slate-300">Low-value transactions to a known crypto exchange. Automated model dismissed.</td>
+                                        <td class="py-3 px-4">Cybercrime</td>
+                                        <td class="py-3 px-4">CryptoKing Co.</td>
+                                        <td class="py-3 px-4"><span class="bg-slate-500 text-white text-xs font-bold px-2 py-1 rounded-full">Dismissed</span></td>
+                                        <td class="py-3 px-4 text-sm"><span class="text-green-400 font-semibold">No Further Action</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `,
+                duediligence: `
+                    <!-- Due Diligence Page - AI-Generated Summaries -->
+                    <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center pb-6 border-b border-slate-800 mb-6">
+                        <div class="mb-4 lg:mb-0">
+                            <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-100">
+                                <span class="text-gradient gradient-3">Customer</span> 360° View
+                            </h1>
+                            <p class="text-slate-400 mt-1">A dynamic, 360-degree view of every customer, powered by an AI Copilot.</p>
+                        </div>
+                    </header>
+                    
+                    <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center mb-6">
+                            <div class="h-16 w-16 bg-blue-500 rounded-full flex items-center justify-center text-3xl font-bold text-slate-100 mr-6">JD</div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-slate-100">John Doe</h2>
+                                <p class="text-slate-400">Individual, Customer ID: 745812</p>
+                            </div>
+                            <div class="lg:ml-auto mt-4 lg:mt-0">
+                                <span class="text-4xl font-bold text-red-500">88/100</span>
+                                <p class="text-sm text-slate-500">Dynamic Risk Score</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-xl mb-6">
+                            <p class="text-sm font-semibold text-slate-300">AI-Generated Summary:</p>
+                            <p class="text-sm text-slate-400 mt-1">
+                                The Investigative Co-pilot has identified a series of structured cash deposits and multiple high-value wire transfers to shell corporations in high-risk jurisdictions. The customer's risk score was elevated due to a recent sanctions match and adverse media hits related to their business. All transactions have been flagged for manual review and escalation.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Risk Factors -->
+                            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                                <h4 class="text-lg font-semibold text-slate-200 mb-2">Risk Factors</h4>
+                                <ul class="text-sm text-red-400 space-y-2">
+                                    <li><span class="h-2.5 w-2.5 rounded-full bg-red-500 inline-block mr-2"></span> High-Risk Jurisdiction (Country B)</li>
+                                    <li><span class="h-2.5 w-2.5 rounded-full bg-red-500 inline-block mr-2"></span> PEP Status (Politically Exposed Person)</li>
+                                    <li><span class="h-2.5 w-2.5 rounded-full bg-red-500 inline-block mr-2"></span> Adverse Media Hit (Recent news)</li>
+                                </ul>
+                            </div>
+                            <!-- Screening Results -->
+                            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                                <h4 class="text-lg font-semibold text-slate-200 mb-2">Continuous Screening</h4>
+                                <ul class="text-sm text-slate-400 space-y-2">
+                                    <li><span class="h-2.5 w-2.5 rounded-full bg-green-500 inline-block mr-2"></span> Sanctions Check: No Match</li>
+                                    <li><span class="h-2.5 w-2.5 rounded-full bg-red-500 inline-block mr-2"></span> PEP Database: Match Found</li>
+                                    <li><span class="h-2.5 w-2.5 rounded-full bg-orange-500 inline-block mr-2"></span> Adverse Media: 2 Recent Hits</li>
+                                </ul>
+                            </div>
+                            <!-- Recent Transactions -->
+                            <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                                <h4 class="text-lg font-semibold text-slate-200 mb-2">Recent Transactions</h4>
+                                <ul class="text-sm text-slate-400 space-y-2">
+                                    <li class="flex justify-between"><span>$9,800 deposit</span> <span class="text-green-400">09/20/2025</span></li>
+                                    <li class="flex justify-between"><span>$9,750 deposit</span> <span class="text-green-400">09/20/2025</span></li>
+                                    <li class="flex justify-between"><span>$9,900 deposit</span> <span class="text-green-400">09/20/2025</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                casemanagement: `
+                    <!-- Case Management Page - AI Copilot for Investigations -->
+                    <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center pb-6 border-b border-slate-800 mb-6">
+                        <div class="mb-4 lg:mb-0">
+                            <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-100">
+                                <span class="text-gradient gradient-4">Case</span> Management
+                            </h1>
+                            <p class="text-slate-400 mt-1">A collaborative workspace for investigations, with an AI Copilot for instant insights.</p>
+                        </div>
+                    </header>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold text-slate-100">Case #8932: Suspected Structuring</h3>
+                                <div class="flex space-x-2">
+                                    <span class="text-xs bg-indigo-600 text-white px-2 py-1 rounded-full">Open</span>
+                                    <span class="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded-full">Assigned: Jane Cipher</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-xl mb-4">
+                                <p class="text-sm text-slate-300">
+                                    <strong>AI Narrative:</strong> The Investigative Co-pilot has drafted the following narrative based on gathered evidence.
+                                </p>
+                                <p class="text-sm text-slate-400 mt-2">
+                                    "Alert triggered due to a series of cash deposits by customer John Doe, totaling $28,500 via three transactions within a two-hour window. Each deposit was below the $10,000 reporting threshold, a strong indicator of structuring. Further review shows an adverse media hit related to the customer's business."
+                                </p>
+                            </div>
+                            <h4 class="text-md font-medium text-slate-200 mb-2">Digital Evidence Locker</h4>
+                            <ul class="space-y-2 text-sm text-slate-400">
+                                <li class="p-2 bg-slate-800 rounded-lg flex items-center"><svg class="icon mr-2 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5L6.5 13l1.41-1.41L11 15.17l4.59-4.58L17 12l-6 6z"/></svg>Transaction Report - Q3 2023.pdf</li>
+                                <li class="p-2 bg-slate-800 rounded-lg flex items-center"><svg class="icon mr-2 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5L6.5 13l1.41-1.41L11 15.17l4.59-4.58L17 12l-6 6z"/></svg>Adverse Media Screenshot.png</li>
+                                <li class="p-2 bg-slate-800 rounded-lg flex items-center"><svg class="icon mr-2 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5L6.5 13l1.41-1.41L11 15.17l4.59-4.58L17 12l-6 6z"/></svg>Customer Profile - Risk Scoring Model.json</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Investigator Notes</h3>
+                            <textarea class="w-full h-48 bg-slate-800 text-slate-300 rounded-lg p-3 text-sm border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Add notes here..."></textarea>
+                            <button class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg text-sm transition-colors">Save Notes</button>
+                            <h4 class="text-md font-medium text-slate-200 mt-6 mb-2">Case History</h4>
+                            <ul class="space-y-4 text-sm text-slate-400">
+                                <li class="flex items-start">
+                                    <div class="h-2.5 w-2.5 rounded-full bg-slate-500 mt-2 mr-3"></div>
+                                    <div class="flex-1 p-3 bg-slate-800 rounded-xl">
+                                        <p class="font-medium">Jane Cipher assigned to case.</p>
+                                        <p class="text-xs text-slate-500">09/20/2025, 10:45 AM</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="h-2.5 w-2.5 rounded-full bg-slate-500 mt-2 mr-3"></div>
+                                    <div class="flex-1 p-3 bg-slate-800 rounded-xl">
+                                        <p class="font-medium">Initial alert created by Transaction Monitoring System.</p>
+                                        <p class="text-xs text-slate-500">09/20/2025, 10:40 AM</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                agents: `
+                    <!-- Agents Page -->
+                    <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center pb-6 border-b border-slate-800 mb-6">
+                        <div class="mb-4 lg:mb-0">
+                            <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-100">
+                                <span class="text-gradient gradient-5">Agent</span> Management
+                            </h1>
+                            <p class="text-slate-400 mt-1">Detailed view of each AI agent's activity and performance.</p>
+                        </div>
+                    </header>
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="w-full lg:w-1/4 bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-100 mb-4">Agent Menu</h3>
+                            <ul id="agent-menu" class="space-y-2 text-sm lg:text-base">
+                                <li>
+                                    <a href="#" data-agent="transaction" class="agent-link flex items-center p-3 text-slate-300 bg-slate-800 rounded-lg transition-colors hover:bg-slate-700">
+                                        <span class="h-6 w-6 bg-blue-500 rounded-full flex items-center justify-center text-xs font-bold text-slate-100 mr-2">TR</span> Transaction Agent
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" data-agent="kyc" class="agent-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-700">
+                                        <span class="h-6 w-6 bg-green-500 rounded-full flex items-center justify-center text-xs font-bold text-slate-100 mr-2">KYC</span> KYC Agent
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" data-agent="risk" class="agent-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-700">
+                                        <span class="h-6 w-6 bg-orange-500 rounded-full flex items-center justify-center text-xs font-bold text-slate-100 mr-2">RSK</span> Risk Agent
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" data-agent="triage" class="agent-link flex items-center p-3 text-slate-400 rounded-lg transition-colors hover:bg-slate-700">
+                                        <span class="h-6 w-6 bg-indigo-500 rounded-full flex items-center justify-center text-xs font-bold text-slate-100 mr-2">TRG</span> Triage Agent
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-800">
+                            <h3 id="agent-details-header" class="text-xl font-bold text-slate-100 mb-4">Transaction Agent Details</h3>
+                            <div id="agent-details-content" class="text-slate-400">
+                                <!-- Agent content will be dynamically injected here -->
+                            </div>
+                        </div>
+                    </div>
+                `
+            };
+            
+            const loadPage = (pageName) => {
+                if (pages[pageName]) {
+                    mainContentArea.innerHTML = pages[pageName];
+                    navLinks.forEach(link => {
+                        link.classList.remove('bg-slate-800', 'text-indigo-400');
+                        link.classList.add('text-slate-400');
+                        if (link.dataset.page === pageName) {
+                            link.classList.add('bg-slate-800', 'text-indigo-400');
+                            link.classList.remove('text-slate-400');
+                        }
+                    });
+                     if (pageName === 'agents') {
+                        // The setTimeout is a workaround to ensure the DOM elements are rendered before the selectAgent function is called
+                        setTimeout(() => {
+                           selectAgent('transaction');
+                        }, 0);
+                        mainContentArea.addEventListener('click', (event) => {
+                            const target = event.target.closest('.agent-link');
+                            if (target) {
+                                event.preventDefault();
+                                selectAgent(target.dataset.agent);
+                            }
+                        });
+                    }
+                }
+            };
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const page = event.currentTarget.dataset.page;
+                    loadPage(page);
+                });
+            });
+
+            // Load the dashboard page by default
+            loadPage('dashboard');
+        });
+    </script>
+
+</body>
+</html>
